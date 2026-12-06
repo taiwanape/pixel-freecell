@@ -44,6 +44,7 @@
       <span class="rb-stat money"><i>金幣</i><b id="rb-money">$4</b></span>
     </div>
     <div id="rb-jokers"></div>
+    <div class="rb-spellbox"><div id="rb-spells"></div><small id="rb-active"></small></div>
     <div class="rb-ante">第 <b id="rb-ante">1</b> / <span id="rb-ante-max">4</span> 大關</div>
   </aside>
 
@@ -57,6 +58,7 @@
       <h1 class="logo"><span class="l0">像素小丑撲克</span><span class="l1">小丑接龍</span><span class="l2">PIXEL FREECELL</span></h1>
       <div class="menu">
         <button class="btn big" data-act="start">小丑闖關</button>
+        <button class="btn gold" data-act="daily">每日挑戰</button>
         <button class="btn" data-act="continue" id="btn-continue">繼續遊戲</button>
         <button class="btn" data-act="classic">經典接龍</button>
         <button class="btn" data-act="help">玩法說明</button>
@@ -71,7 +73,11 @@
       <h2>玩法說明</h2>
       <ul>
         <li><b>小丑闖關：</b>每一關要在步數用完前達到目標分數。收牌拿<b style="color:#6fb0ff">籌碼</b>（A=11、J/Q/K=10、其他看點數），一次操作連收越多張<b style="color:#ff7a6a">倍率</b>越高（最多 ×5），一手的分數＝籌碼 × 倍率。過關拿金幣，到商店買<b>小丑牌</b>（最多 5 張，各有被動能力）和強化牌。每大關最後是會刁難你的頭目，撐過 4 大關就通關！</li>
-        <li><b>經典接龍：</b>沒有目標分數與步數限制，單純玩一局。</li>
+        <li><b>法術卡：</b>商店買的一次性卡片（最多帶 2 張）。星辰卡永久升級花色；藥水、沙漏、時光倒流、嘉年華在關卡中點右側的卡使用。</li>
+        <li><b>跳過盲注：</b>小盲、大盲可以選擇不打，直接換一個獎勵標籤（免費小丑、$8、法術卡、下次獎金翻倍），但拿不到過關獎金。</li>
+        <li><b>每日挑戰：</b>每天全世界同一副牌、同樣的小丑和法術卡，100 步拚最高分，可以複製成績傳給朋友比。</li>
+        <li><b>經典接龍：</b>
+沒有目標分數與步數限制，單純玩一局。</li>
         <li><b>目標：</b>
 把 52 張牌依花色從 A 收到 K，放進右上角四個收牌區。</li>
         <li><b>疊牌：</b>下面的欄位要「紅黑交錯、由大到小」往下疊。</li>
