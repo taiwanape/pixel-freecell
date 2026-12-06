@@ -351,3 +351,6 @@ body.portrait #rb-jokers { grid-template-columns: repeat(5, 24px); }
 .spcard span { display: flex; flex-direction: column; }
 .spcard small { font-size: 12px; opacity: .85; }
 .wares.goods { grid-template-columns: repeat(3, 1fr); }
+
+[data-act="hint"].nudge { animation: nudge 1.2s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: scale(1.08); filter: brightness(1.5) drop-shadow(0 0 10px #ffe28a); } }
