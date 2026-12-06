@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#1a120c" />
+  <title>小丑接龍 PIXEL FREECELL</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="bg"></div>
+  <div id="stage"></div>
+
+  <!-- 遊戲中介面：直向＝上資訊列＋下工具列；橫向＝左側細工具軌 -->
+  <div id="hud" class="hidden">
+    <div id="stats">
+      <span class="stat"><i>TIME</i><b id="s-time">0:00</b></span>
+      <span class="stat"><i>MOVES</i><b id="s-moves">0</b></span>
+      <span class="stat"><i>SCORE</i><b id="s-score">0</b></span>
+    </div>
+    <nav id="bar">
+      <button data-act="home" title="首頁 (Q)"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg><span>首頁</span></button>
+      <button data-act="new" title="新局 (N)"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zm5 6v3H8v2h3v3h2v-3h3v-2h-3V9z"/></svg><span>新局</span></button>
+      <button data-act="undo" title="復原 (Z)"><svg viewBox="0 0 24 24"><path d="M9 5 3 11l6 6v-4h6a4 4 0 0 1 0 8h-2v2h2a6 6 0 0 0 0-12H9z"/></svg><span>復原</span></button>
+      <button data-act="hint" title="提示 (H)"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7V18h8v-3.3A7 7 0 0 0 12 2zM9 20h6v2H9z"/></svg><span>提示</span></button>
+      <button data-act="pull" class="item" title="道具：抽牌"><img src="art/icon_pull.jpg" alt=""><span>抽牌</span><em id="n-pull">1</em></button>
+      <button data-act="cell" class="item" title="道具：擴充格"><img src="art/icon_cell.jpg" alt=""><span>擴充格</span><em id="n-cell">1</em></button>
+      <button data-act="sound" title="音效"><svg viewBox="0 0 24 24"><path id="snd-ico" d="M4 9h4l5-4v14l-5-4H4zm12 0a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/></svg><span>音效</span></button>
+    </nav>
+  </div>
+
+  <div id="toast"></div>
+  <div id="crt"></div>
+
+  <!-- 標題畫面 -->
+  <section id="title" class="screen">
+    <div class="key-art"></div>
+    <div class="title-inner">
+      <h1 class="logo"><span class="l0">像素小丑撲克</span><span class="l1">小丑接龍</span><span class="l2">PIXEL FREECELL</span></h1>
+      <div class="menu">
+        <button class="btn big" data-act="start">開始遊戲</button>
+        <button class="btn" data-act="continue" id="btn-continue">繼續遊戲</button>
+        <button class="btn" data-act="help">玩法說明</button>
+      </div>
+      <p class="foot">TAP / CLICK TO PLAY</p>
+    </div>
+  </section>
+
+  <!-- 玩法說明 -->
+  <section id="help" class="screen panel-screen hidden">
+    <div class="panel">
+      <h2>玩法說明</h2>
+      <ul>
+        <li><b>目標：</b>把 52 張牌依花色從 A 收到 K，放進右上角四個收牌區。</li>
+        <li><b>疊牌：</b>下面的欄位要「紅黑交錯、由大到小」往下疊。</li>
+        <li><b>暫存格：</b>左上角的格子各能暫放一張牌。</li>
+        <li><b>操作：</b>點一下牌會自動移到最好的位置；也可以拖曳到你想放的地方。</li>
+        <li><b>鬼牌 JOKER：</b>萬用牌，可以接在任何牌上。露出來時點它會引爆：紅鬼牌給「抽牌」、黑鬼牌給「擴充格」。</li>
+        <li><b>抽牌：</b>把被壓住的任一張牌抽出來放到空的暫存格。</li>
+        <li><b>擴充格：</b>多開一個暫存格（最多 6 格）。</li>
+        <li><b>連擊 COMBO：</b>快速連續收牌、疊牌會累積連擊，3 連擊以上分數加倍，4 連擊以上充能加倍。</li>
+        <li><b>宮廷必殺技：</b>收某花色的牌會替該宮廷充能（收牌區下方的能量條）。充滿 5 格後點那個收牌區就能放大絕：<br>♠ 黑桃「瞬移」任選一串牌無視規則移走 · ♥ 紅心「連收」能收的牌全部收上去 · ♣ 梅花「抽刀」把被壓住的牌拉到最上面 · ♦ 方塊「偷天換日」交換任意兩張牌</li>
+        <li><b>登場：</b>一個花色收完 A→K，該花色的國王、皇后、侍從會登場表演！</li>
+        <li>每一局都保證有解。卡住了可以復原、看提示或用道具。</li>
+      </ul>
+      <p class="keys">鍵盤：Z 復原 · H 提示 · N 新局 · Q 首頁</p>
+      <button class="btn" data-act="close-help">知道了</button>
+    </div>
+  </section>
+
+  <!-- 結算／死局 -->
+  <section id="result" class="screen panel-screen hidden">
+    <div class="panel" id="result-panel"></div>
+  </section>
+
+  <div id="cine" class="hidden"><video id="cine-video" playsinline muted></video></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
