@@ -354,3 +354,5 @@ body.portrait #rb-jokers { grid-template-columns: repeat(5, 24px); }
 
 [data-act="hint"].nudge { animation: nudge 1.2s ease-in-out infinite; }
 @keyframes nudge { 50% { transform: scale(1.08); filter: brightness(1.5) drop-shadow(0 0 10px #ffe28a); } }
+
+body.cine-on #hud, body.cine-on #runbar, body.cine-on #toast { opacity: 0; pointer-events: none; }
