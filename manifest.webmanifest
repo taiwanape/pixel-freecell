@@ -1,0 +1,24 @@
+{
+ "name": "小丑接龍 PIXEL FREECELL",
+ "short_name": "小丑接龍",
+ "description": "接龍 × 小丑牌：收牌拿籌碼、疊倍率、買小丑闖關",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#1a1424",
+ "theme_color": "#1a120c",
+ "lang": "zh-Hant",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

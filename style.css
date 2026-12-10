@@ -356,3 +356,13 @@ body.portrait #rb-jokers { grid-template-columns: repeat(5, 24px); }
 @keyframes nudge { 50% { transform: scale(1.08); filter: brightness(1.5) drop-shadow(0 0 10px #ffe28a); } }
 
 body.cine-on #hud, body.cine-on #runbar, body.cine-on #toast { opacity: 0; pointer-events: none; }
+
+/* 牌組選擇、教學、連續天數 */
+.own.deck.locked { opacity: .55; }
+.own.deck.locked img { filter: grayscale(1) brightness(.6); }
+.own .lock { font-style: normal; font-size: 12px; opacity: .8; padding: 0 6px; white-space: nowrap; }
+.tut { display: flex; flex-direction: column; gap: 10px; text-align: left; margin: 6px 0 4px; }
+.tut p { margin: 0; display: flex; gap: 10px; align-items: flex-start; line-height: 1.55; background: var(--pan-2); border-radius: 10px; padding: 9px 11px; }
+.tut p > b:first-child { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--gold, #ffd56a); color: #1a1424; display: grid; place-items: center; font-size: 15px; }
+.streak { color: #ffd56a; margin: 2px 0 0; }
+.streak-n { display: inline-block; margin-left: 6px; font-size: .7em; padding: 1px 7px; border-radius: 99px; background: rgba(0,0,0,.28); vertical-align: middle; }
