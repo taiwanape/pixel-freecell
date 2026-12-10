@@ -366,3 +366,14 @@ body.cine-on #hud, body.cine-on #runbar, body.cine-on #toast { opacity: 0; point
 .tut p > b:first-child { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--gold, #ffd56a); color: #1a1424; display: grid; place-items: center; font-size: 15px; }
 .streak { color: #ffd56a; margin: 2px 0 0; }
 .streak-n { display: inline-block; margin-left: 6px; font-size: .7em; padding: 1px 7px; border-radius: 99px; background: rgba(0,0,0,.28); vertical-align: middle; }
+
+/* 大絕招過場影片：佔滿螢幕（影片是正方形，最多裁到 3:2），結尾砸上招式名 */
+#cine.ult { background: #000; opacity: 0; transition: opacity .22s; z-index: 40; }
+#cine.ult.on { opacity: 1; }
+#cine.ult video { width: min(100vw, 150vh); height: min(100vh, 150vw); aspect-ratio: auto; object-fit: cover; border: 0; border-radius: 0; outline: 0; box-shadow: 0 0 120px var(--c, #fff); opacity: 1; transform: none; transition: none; }
+#cine-title { display: none; }
+#cine.ult #cine-title { display: flex; flex-direction: column; align-items: center; gap: .1em; position: absolute; left: 0; right: 0; bottom: 9vh; opacity: 0; pointer-events: none; font-family: 'Arial Black', 'Microsoft JhengHei', 'PingFang TC', 'Heiti TC', sans-serif; }
+#cine-title b { font-size: min(19vw, 22vh, 170px); line-height: 1; color: #fff6e0; letter-spacing: .06em; -webkit-text-stroke: .09em #1a1424; paint-order: stroke fill; text-shadow: .06em .08em 0 var(--c, #e2453a), 0 0 .5em rgba(0,0,0,.8); transform: rotate(-4deg); }
+#cine-title i { font-style: normal; font-weight: 900; font-size: min(4.6vw, 5vh, 34px); color: var(--c2, #ffd56a); letter-spacing: .12em; -webkit-text-stroke: .22em #1a1424; paint-order: stroke fill; transform: rotate(-4deg); }
+#cine.ult.show-title #cine-title { animation: ultTitle .45s cubic-bezier(.2,1.5,.4,1) forwards; }
+@keyframes ultTitle { 0% { opacity: 0; transform: scale(3.4); } 60% { opacity: 1; } 100% { opacity: 1; transform: scale(1); } }
