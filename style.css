@@ -405,8 +405,8 @@ body.cine-on #guide { opacity: 0; pointer-events: none; }
 /* 像素中文字型：俐方體 11 號（Cubic 11，OFL） */
 @font-face { font-family: 'Cubic11'; src: url('fonts/Cubic_11.woff2') format('woff2'); font-display: swap; }
 #cine.ult #cine-title { font-family: 'Cubic11', var(--chunk); -webkit-font-smoothing: none; }
-#cine-title b { font-weight: 400; letter-spacing: .04em; -webkit-text-stroke: 0; transform: none;
+#cine-title b { font-size: 0; filter: drop-shadow(0 0 18px rgba(0,0,0,.7)); transform: none;
   text-shadow: .045em 0 0 #1a1424, -.045em 0 0 #1a1424, 0 .045em 0 #1a1424, 0 -.045em 0 #1a1424, .045em .045em 0 #1a1424, -.045em .045em 0 #1a1424, .045em -.045em 0 #1a1424, -.045em -.045em 0 #1a1424,
     .09em .09em 0 var(--c, #e2453a), .135em .135em 0 var(--c, #e2453a), .18em .18em 0 #1a1424; }
-#cine-title i { font-weight: 400; -webkit-text-stroke: 0; transform: none; margin-top: .9em;
+#cine-title i { font-size: 0; transform: none; margin-top: 10px;
   text-shadow: .1em 0 0 #1a1424, -.1em 0 0 #1a1424, 0 .1em 0 #1a1424, 0 -.1em 0 #1a1424, .1em .1em 0 #1a1424, -.1em .1em 0 #1a1424, .1em -.1em 0 #1a1424, -.1em -.1em 0 #1a1424, .18em .18em 0 #1a1424; }
