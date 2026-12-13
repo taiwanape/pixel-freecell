@@ -383,3 +383,44 @@ body.fever #crt { box-shadow: inset 0 0 60px 10px rgba(255, 110, 20, 0.55), inse
 @keyframes fever-pulse { from { filter: brightness(1); } to { filter: brightness(1.35); } }
 body.fever #bg { filter: saturate(1.6) hue-rotate(-12deg) brightness(1.15); transition: filter .4s; }
 #bg { transition: filter .6s; }
+
+
+/* ════════ v3 小丑牌風側欄（橫向）：平面深灰藍面板＋色塊按鈕 ════════ */
+#side-logo, #side-fever { display: none; }
+body.landscape #hud:not(.hidden) { inset: calc(8px + var(--safe-top)) auto calc(8px + var(--safe-bottom)) calc(8px + var(--safe-left)); width: var(--side); box-sizing: border-box;
+  display: flex; flex-direction: column; gap: 8px; padding: 8px; pointer-events: auto; overflow: hidden;
+  background: #1f2733; border-radius: 10px; box-shadow: 0 0 0 3px #11161e, 6px 6px 0 rgba(0,0,0,0.35); }
+body.landscape #side-logo { order: 0; display: flex; flex-direction: column; align-items: center; padding: 6px 4px 7px; background: #e2333f; border-radius: 8px; box-shadow: 0 4px 0 #8e1a24; }
+#side-logo b { font-family: var(--chunk); font-size: calc(var(--side) * 0.16); color: #fff; line-height: 1.1; text-shadow: 0 3px 0 rgba(0,0,0,0.35); }
+#side-logo i { font-family: var(--chunk); font-style: normal; font-size: calc(var(--side) * 0.065); color: #fff; letter-spacing: 0.06em; text-shadow: 0 2px 0 rgba(0,0,0,0.35); }
+body.landscape #stats { order: 1; position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+body.landscape .stat { border-radius: 8px; background: #2c3644; border: 0; padding: 5px 4px 7px; min-width: 0; box-shadow: none; }
+body.landscape .stat:nth-child(3) { grid-column: 1 / -1; order: -1; background: #2c3644; }
+body.landscape .stat i { color: #fff; font-size: calc(var(--side) * 0.055); letter-spacing: 0.04em; }
+body.landscape .stat b { font-size: calc(var(--side) * 0.11); color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,0.45); }
+body.landscape .stat:nth-child(3) b { font-size: calc(var(--side) * 0.17); }
+body.landscape #side-fever { order: 2; display: flex; flex-direction: column; gap: 4px; padding: 6px 8px 8px; background: #2c3644; border-radius: 8px; }
+#side-fever i { font-style: normal; font-family: var(--chunk); font-size: calc(var(--side) * 0.055); color: #fff; letter-spacing: 0.04em; }
+#side-fever .track { height: 14px; border-radius: 4px; background: #141a23; position: relative; overflow: hidden; }
+#side-fever .track span { position: absolute; inset: 0 auto 0 0; width: calc(var(--v, 0) * 100%); background: #ff6a1a; border-radius: 4px; box-shadow: inset 0 -3px 0 rgba(0,0,0,0.25); }
+#side-fever.full .track span { animation: fvblink .4s steps(1) infinite; }
+#side-fever.on { background: #e2333f; box-shadow: 0 0 22px 4px rgba(255, 110, 40, 0.55); }
+#side-fever.on i { animation: wig .5s ease-in-out infinite; }
+#side-fever.on .track span { background: #ffd23a; animation: fvblink .25s steps(1) infinite; }
+@keyframes fvblink { 50% { filter: brightness(1.45); } }
+body.landscape #bar { order: 3; position: static; transform: none; width: auto; display: flex; flex-direction: column; gap: 6px; padding: 0; background: none; border: 0; box-shadow: none; flex: 1; min-height: 0; justify-content: flex-end; }
+body.landscape #bar button { width: auto; flex: 1 1 0; max-height: 52px; min-height: 26px; flex-direction: row; justify-content: flex-start; gap: 10px; padding: 0 12px; font-size: calc(var(--side) * 0.085); border-radius: 8px; background: #3a4656; box-shadow: 0 4px 0 #222a35; }
+body.landscape #bar button svg { width: calc(var(--side) * 0.1); height: calc(var(--side) * 0.1); flex: none; }
+body.landscape #bar button.item img { width: calc(var(--side) * 0.1); height: calc(var(--side) * 0.1); }
+body.landscape #bar button em { top: 50%; right: 8px; transform: translateY(-50%); }
+body.landscape #bar button[data-act=new] { background: #e2333f; box-shadow: 0 4px 0 #8e1a24; }
+body.landscape #bar button[data-act=undo] { background: #f28a1e; box-shadow: 0 4px 0 #9a520c; }
+body.landscape #bar button[data-act=hint] { background: #1f86e0; box-shadow: 0 4px 0 #11508a; }
+body.landscape #bar button.item { background: #2fae4e; box-shadow: 0 4px 0 #1a6a2e; }
+body.landscape #bar button:hover { transform: translateY(-1px); filter: brightness(1.15); }
+body.landscape #bar button:active { transform: translateY(3px); box-shadow: 0 1px 0 #11161e !important; }
+body.run.landscape #stats { display: none; }
+/* 闖關資訊面板：同一套平面深灰藍 */
+#runbar { background: #1f2733; border: 0; border-radius: 10px; box-shadow: 0 0 0 3px #11161e, 6px 6px 0 rgba(0,0,0,0.35); }
+#runbar .rb-score, #runbar .rb-stat, #runbar .rb-spellbox { background: #2c3644; box-shadow: none; border-radius: 8px; }
+#runbar i { color: #fff; }
