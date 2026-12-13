@@ -410,3 +410,5 @@ body.cine-on #guide { opacity: 0; pointer-events: none; }
     .09em .09em 0 var(--c, #e2453a), .135em .135em 0 var(--c, #e2453a), .18em .18em 0 #1a1424; }
 #cine-title i { font-size: 0; transform: none; margin-top: 10px;
   text-shadow: .1em 0 0 #1a1424, -.1em 0 0 #1a1424, 0 .1em 0 #1a1424, 0 -.1em 0 #1a1424, .1em .1em 0 #1a1424, -.1em .1em 0 #1a1424, .1em -.1em 0 #1a1424, -.1em -.1em 0 #1a1424, .18em .18em 0 #1a1424; }
+
+#cine-title b img.title-art { display: block; width: min(96vw, 150vh, 900px); height: auto; max-height: 34vh; object-fit: contain; image-rendering: pixelated; filter: drop-shadow(0 6px 18px rgba(0,0,0,.6)); }
